@@ -1,7 +1,7 @@
-From eecc7c4c46c605c3f39aa7933345acfad25d26fe Mon Sep 17 00:00:00 2001
+From 75d67969da10185983ab50f2caff32f0018767ed Mon Sep 17 00:00:00 2001
 From: Vassil Vassilev <v.g.vassilev@gmail.com>
 Date: Fri, 4 Oct 2019 15:49:01 +0300
-Subject: [PATCH 34/44] Disable validation of transent files.
+Subject: [PATCH 32/42] Disable validation of transent files.
 
 In clang a transient file is a header file which is stored in the pch/pcm file.
 If this file does not exist, clang creates a virtual file of the unzipped stored
@@ -22,7 +22,7 @@ issues.
  1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/clang/lib/Serialization/ASTReader.cpp b/clang/lib/Serialization/ASTReader.cpp
-index 7a2e5593aea9..a1a0565c3b8c 100644
+index 7a2e5593a..a1a0565c3 100644
 --- a/clang/lib/Serialization/ASTReader.cpp
 +++ b/clang/lib/Serialization/ASTReader.cpp
 @@ -2847,8 +2847,13 @@ InputFile ASTReader::getInputFile(ModuleFile &F, unsigned ID, bool Complain) {

@@ -1,7 +1,7 @@
-From e4b6e499ee1969d4ecf67b15c196ab91e0402ce3 Mon Sep 17 00:00:00 2001
+From a86d728e37144f62363cb95a02304f28696f0fc5 Mon Sep 17 00:00:00 2001
 From: Philippe Canal <pcanal@fnal.gov>
 Date: Tue, 28 Jan 2020 15:49:01 -0600
-Subject: [PATCH 43/44] Add support for DiagnosticEngine state change within
+Subject: [PATCH 41/42] Add support for DiagnosticEngine state change within
  recursive parsing.
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -56,7 +56,7 @@ which makes that the state change for ```standalone.C:12``` happens 'ealier' tha
  1 file changed, 23 insertions(+), 1 deletion(-)
 
 diff --git a/clang/lib/Basic/Diagnostic.cpp b/clang/lib/Basic/Diagnostic.cpp
-index 4802478c379b..a1822ee76b4f 100644
+index 4802478c3..a1822ee76 100644
 --- a/clang/lib/Basic/Diagnostic.cpp
 +++ b/clang/lib/Basic/Diagnostic.cpp
 @@ -179,7 +179,29 @@ void DiagnosticsEngine::DiagStateMap::append(SourceManager &SrcMgr,

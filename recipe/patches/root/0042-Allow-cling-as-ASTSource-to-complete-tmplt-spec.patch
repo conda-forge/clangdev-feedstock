@@ -1,7 +1,7 @@
-From 72c20c5f25eaad4163a89b25bcaa21d633e8bf5b Mon Sep 17 00:00:00 2001
+From 008fc1772289d948fb573a32dabff8b00ae454fb Mon Sep 17 00:00:00 2001
 From: Axel Naumann <Axel.Naumann@cern.ch>
 Date: Thu, 4 Feb 2021 11:37:23 +0100
-Subject: [PATCH 44/44] Allow cling as ASTSource to complete tmplt spec:
+Subject: [PATCH 42/42] Allow cling as ASTSource to complete tmplt spec:
 
 cling must be able to provide template specializations (that might be
 explicit specializations, residing in a library to be loaded by
@@ -100,7 +100,7 @@ With llvm9, without this patch:
  1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/clang/lib/Sema/SemaType.cpp b/clang/lib/Sema/SemaType.cpp
-index 28bb352b1619..e83e8d6546fd 100644
+index 28bb352b1..e83e8d654 100644
 --- a/clang/lib/Sema/SemaType.cpp
 +++ b/clang/lib/Sema/SemaType.cpp
 @@ -9490,7 +9490,9 @@ bool Sema::RequireCompleteTypeImpl(SourceLocation Loc, QualType T,

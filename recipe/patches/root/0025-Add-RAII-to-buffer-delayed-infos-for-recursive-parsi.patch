@@ -1,7 +1,7 @@
-From f247f9fa9af597d2663193a2171d9eed352726b4 Mon Sep 17 00:00:00 2001
+From 190ac0ad40518b6e8a7cb4fa866d9631aa16d152 Mon Sep 17 00:00:00 2001
 From: Axel Naumann <Axel.Naumann@cern.ch>
 Date: Fri, 22 Jul 2016 18:04:04 +0200
-Subject: [PATCH 27/44] Add RAII to buffer delayed infos, for recursive
+Subject: [PATCH 25/42] Add RAII to buffer delayed infos, for recursive
  parsing.
 
 ---
@@ -9,7 +9,7 @@ Subject: [PATCH 27/44] Add RAII to buffer delayed infos, for recursive
  1 file changed, 22 insertions(+)
 
 diff --git a/clang/include/clang/Sema/Sema.h b/clang/include/clang/Sema/Sema.h
-index 0a0296a249fd..4fb66970d585 100644
+index 0a0296a24..4fb66970d 100644
 --- a/clang/include/clang/Sema/Sema.h
 +++ b/clang/include/clang/Sema/Sema.h
 @@ -3523,6 +3523,28 @@ public:

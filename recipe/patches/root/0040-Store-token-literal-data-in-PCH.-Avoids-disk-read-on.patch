@@ -1,7 +1,7 @@
-From 5ec979527faf66a0293b182dd6ecb69b11c7cc4a Mon Sep 17 00:00:00 2001
+From 1b610fe0b3be0f8f6ec8ea6e6175509492421f2b Mon Sep 17 00:00:00 2001
 From: Axel Naumann <Axel.Naumann@cern.ch>
 Date: Tue, 28 Oct 2014 18:20:18 +0100
-Subject: [PATCH 42/44] Store token literal data in PCH. Avoids disk read on
+Subject: [PATCH 40/42] Store token literal data in PCH. Avoids disk read on
  PreProc expansion (ROOT-6794).
 
 ---
@@ -11,7 +11,7 @@ Subject: [PATCH 42/44] Store token literal data in PCH. Avoids disk read on
  3 files changed, 17 insertions(+)
 
 diff --git a/clang/include/clang/Serialization/ASTReader.h b/clang/include/clang/Serialization/ASTReader.h
-index 2b3fa6d52f16..b9807b6c6e2e 100644
+index 2b3fa6d52..b9807b6c6 100644
 --- a/clang/include/clang/Serialization/ASTReader.h
 +++ b/clang/include/clang/Serialization/ASTReader.h
 @@ -800,6 +800,9 @@ private:
@@ -25,7 +25,7 @@ index 2b3fa6d52f16..b9807b6c6e2e 100644
    ///
    /// This vector is indexed by the Submodule ID (-1). NULL submodule entries
 diff --git a/clang/lib/Serialization/ASTReader.cpp b/clang/lib/Serialization/ASTReader.cpp
-index 62bf5bb19ab5..6801a9a4ee09 100644
+index 62bf5bb19..6801a9a4e 100644
 --- a/clang/lib/Serialization/ASTReader.cpp
 +++ b/clang/lib/Serialization/ASTReader.cpp
 @@ -2135,6 +2135,14 @@ Token ASTReader::ReadToken(ModuleFile &M, const RecordDataImpl &Record,
@@ -54,7 +54,7 @@ index 62bf5bb19ab5..6801a9a4ee09 100644
  
  IdentifierResolver &ASTReader::getIdResolver() {
 diff --git a/clang/lib/Serialization/ASTWriter.cpp b/clang/lib/Serialization/ASTWriter.cpp
-index 39104da10d0b..59ecb7fe3e5e 100644
+index 39104da10..59ecb7fe3 100644
 --- a/clang/lib/Serialization/ASTWriter.cpp
 +++ b/clang/lib/Serialization/ASTWriter.cpp
 @@ -5322,6 +5322,9 @@ void ASTWriter::AddToken(const Token &Tok, RecordDataImpl &Record) {

@@ -1,7 +1,7 @@
-From 5c924ba13aa8d98996fd88afe242071d6a59abfe Mon Sep 17 00:00:00 2001
+From de339b19e6e119da4eb9149efd21f31ff3ed9cf1 Mon Sep 17 00:00:00 2001
 From: Vassil Vassilev <vvasilev@cern.ch>
 Date: Tue, 1 Oct 2013 12:33:16 +0200
-Subject: [PATCH 30/44] Implement implicit auto keyword injection in clang
+Subject: [PATCH 28/42] Implement implicit auto keyword injection in clang
  itself.
 
 Co-authored-by: Axel Naumann <Axel.Naumann@cern.ch>
@@ -11,7 +11,7 @@ Co-authored-by: Javier Lopez-Gomez <javier.lopez.gomez@cern.ch>
  1 file changed, 43 insertions(+)
 
 diff --git a/clang/lib/Sema/SemaExpr.cpp b/clang/lib/Sema/SemaExpr.cpp
-index 12681a1f0c73..93bdb23a8bcd 100644
+index 12681a1f0..93bdb23a8 100644
 --- a/clang/lib/Sema/SemaExpr.cpp
 +++ b/clang/lib/Sema/SemaExpr.cpp
 @@ -15306,6 +15306,49 @@ ExprResult Sema::CreateBuiltinBinOp(SourceLocation OpLoc,

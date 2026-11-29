@@ -1,7 +1,7 @@
-From 9cad0bd9ed6bf2519a9f14ebeb883d79d30a0536 Mon Sep 17 00:00:00 2001
+From 029bc115ff502404e8f0b7a900db62d5776419bb Mon Sep 17 00:00:00 2001
 From: Vassil Vassilev <v.g.vassilev@gmail.com>
 Date: Mon, 14 Dec 2020 10:56:27 +0000
-Subject: [PATCH 32/44] [cxxmodules] Do not cache the file lookup failure.
+Subject: [PATCH 30/42] [cxxmodules] Do not cache the file lookup failure.
 
 In cases where we have the module cache path and prebuilt module path pointing
 to the same location, the FileManager should not cache the module file lookup
@@ -23,7 +23,7 @@ This patch allows us to refactor some of the code working around this issue.
  1 file changed, 11 insertions(+), 1 deletion(-)
 
 diff --git a/clang/lib/Lex/HeaderSearch.cpp b/clang/lib/Lex/HeaderSearch.cpp
-index 80d3efa2c51e..fe2da16dddce 100644
+index 80d3efa2c..fe2da16dd 100644
 --- a/clang/lib/Lex/HeaderSearch.cpp
 +++ b/clang/lib/Lex/HeaderSearch.cpp
 @@ -217,6 +217,9 @@ std::string HeaderSearch::getPrebuiltModuleFileName(StringRef ModuleName,

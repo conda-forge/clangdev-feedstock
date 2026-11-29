@@ -1,7 +1,7 @@
-From e7948af8e9c1e602e5b4cede0877adac5f41fb11 Mon Sep 17 00:00:00 2001
+From e2312a6f85d73cf0be2d2913110226affe301a07 Mon Sep 17 00:00:00 2001
 From: Vassil Vassilev <v.g.vassilev@gmail.com>
 Date: Mon, 13 Jan 2020 13:54:48 +0200
-Subject: [PATCH 29/44] Improve ROOT startup time by not merging identifier
+Subject: [PATCH 27/42] Improve ROOT startup time by not merging identifier
  tables
 
 Each module has a set of identifier tables which aid lookup. Based on this
@@ -30,7 +30,7 @@ locally we get (70-80%) runtime improvement and ~10% reduction in memory.
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/clang/lib/Serialization/ASTReaderInternals.h b/clang/lib/Serialization/ASTReaderInternals.h
-index 4a7794889b03..4658e8aa2774 100644
+index 4a7794889..4658e8aa2 100644
 --- a/clang/lib/Serialization/ASTReaderInternals.h
 +++ b/clang/lib/Serialization/ASTReaderInternals.h
 @@ -46,7 +46,7 @@ protected:

@@ -1,7 +1,7 @@
-From 30ec9bca552cf2599476f8eed25f5fdfe423c6ca Mon Sep 17 00:00:00 2001
+From fe99e02a65cfaf3b945d6bed846995b33128574f Mon Sep 17 00:00:00 2001
 From: Axel Naumann <Axel.Naumann@cern.ch>
 Date: Fri, 21 Mar 2014 17:31:31 +0100
-Subject: [PATCH 41/44] Expose all files included in PCH/PCM to FileManager.
+Subject: [PATCH 39/42] Expose all files included in PCH/PCM to FileManager.
 
 Else, FileManager will fopen(), Preprocessor will notice that there is a defined
 code guard and not enter the source file, thus leaving the file handle unclosed.
@@ -17,7 +17,7 @@ Conflicts:
  1 file changed, 8 insertions(+), 6 deletions(-)
 
 diff --git a/clang/lib/Serialization/ASTReader.cpp b/clang/lib/Serialization/ASTReader.cpp
-index a1a0565c3b8c..62bf5bb19ab5 100644
+index a1a0565c3..62bf5bb19 100644
 --- a/clang/lib/Serialization/ASTReader.cpp
 +++ b/clang/lib/Serialization/ASTReader.cpp
 @@ -3205,9 +3205,10 @@ ASTReader::ReadControlBlock(ModuleFile &F,

@@ -1,7 +1,7 @@
-From ea265c9a9b5ef64c580b39ebd258ccfe5e41a42e Mon Sep 17 00:00:00 2001
+From c729f257be23c41d4e3a05569686213901120eb1 Mon Sep 17 00:00:00 2001
 From: Axel Naumann <Axel.Naumann@cern.ch>
 Date: Thu, 10 Aug 2017 13:32:05 +0200
-Subject: [PATCH 40/44] Fix fwddecls of templates with tmplt arg defauls coming
+Subject: [PATCH 38/42] Fix fwddecls of templates with tmplt arg defauls coming
  from dictionaries (CMS / std::less).
 
 ---
@@ -10,7 +10,7 @@ Subject: [PATCH 40/44] Fix fwddecls of templates with tmplt arg defauls coming
  2 files changed, 31 insertions(+), 10 deletions(-)
 
 diff --git a/clang/include/clang/Sema/Sema.h b/clang/include/clang/Sema/Sema.h
-index dd31b1eef2c4..7d582a4c80da 100644
+index dd31b1eef..7d582a4c8 100644
 --- a/clang/include/clang/Sema/Sema.h
 +++ b/clang/include/clang/Sema/Sema.h
 @@ -11636,8 +11636,8 @@ public:
@@ -25,7 +25,7 @@ index dd31b1eef2c4..7d582a4c80da 100644
    /// specifier, returning the template parameter list that applies to the
    /// name.
 diff --git a/clang/lib/Sema/SemaTemplate.cpp b/clang/lib/Sema/SemaTemplate.cpp
-index 063983728586..251097cff35d 100644
+index 063983728..251097cff 100644
 --- a/clang/lib/Sema/SemaTemplate.cpp
 +++ b/clang/lib/Sema/SemaTemplate.cpp
 @@ -1884,6 +1884,12 @@ static void SetNestedNameSpecifier(Sema &S, TagDecl *T,

@@ -1,7 +1,7 @@
-From 5b97f64d943a542cff2b8210a0e1ba68d4a87aac Mon Sep 17 00:00:00 2001
+From e9a99b127aed9bb473884322861510e1bd818258 Mon Sep 17 00:00:00 2001
 From: Axel Naumann <Axel.Naumann@cern.ch>
 Date: Tue, 9 Sep 2014 09:27:41 +0200
-Subject: [PATCH 38/44] Disable diags of dupe default args (func, templt)
+Subject: [PATCH 36/42] Disable diags of dupe default args (func, templt)
  temporarily.
 
 ---
@@ -10,7 +10,7 @@ Subject: [PATCH 38/44] Disable diags of dupe default args (func, templt)
  2 files changed, 5 insertions(+)
 
 diff --git a/clang/lib/Sema/SemaDeclCXX.cpp b/clang/lib/Sema/SemaDeclCXX.cpp
-index f2e3a2235a5b..23b7cb7b4867 100644
+index f2e3a2235..23b7cb7b4 100644
 --- a/clang/lib/Sema/SemaDeclCXX.cpp
 +++ b/clang/lib/Sema/SemaDeclCXX.cpp
 @@ -543,6 +543,8 @@ bool Sema::MergeCXXFunctionDecl(FunctionDecl *New, FunctionDecl *Old,
@@ -31,7 +31,7 @@ index f2e3a2235a5b..23b7cb7b4867 100644
        // Merge the old default argument into the new parameter unless the new
        // function is a friend declaration in a template class. In the latter
 diff --git a/clang/lib/Sema/SemaTemplate.cpp b/clang/lib/Sema/SemaTemplate.cpp
-index 0b364409c5a8..063983728586 100644
+index 0b364409c..063983728 100644
 --- a/clang/lib/Sema/SemaTemplate.cpp
 +++ b/clang/lib/Sema/SemaTemplate.cpp
 @@ -2639,8 +2639,10 @@ bool Sema::CheckTemplateParameterList(TemplateParameterList *NewParams,

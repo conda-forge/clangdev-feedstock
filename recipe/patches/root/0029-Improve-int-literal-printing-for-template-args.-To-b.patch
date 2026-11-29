@@ -1,7 +1,7 @@
-From 7b402c5ee8304cd7e8cdbad492d48a0dac850339 Mon Sep 17 00:00:00 2001
+From ba5bfe7ac55f88077ad0840b5ac2ebe84c4ca94f Mon Sep 17 00:00:00 2001
 From: Axel Naumann <Axel.Naumann@cern.ch>
 Date: Tue, 27 Sep 2016 11:55:47 +0200
-Subject: [PATCH 31/44] Improve int literal printing for template args. To be
+Subject: [PATCH 29/42] Improve int literal printing for template args. To be
  upstreamed.
 
 This fixes
@@ -17,7 +17,7 @@ leading one bit.
  1 file changed, 7 insertions(+), 1 deletion(-)
 
 diff --git a/clang/lib/AST/TemplateBase.cpp b/clang/lib/AST/TemplateBase.cpp
-index 131ae6e8a478..171a7cf88774 100644
+index 131ae6e8a..171a7cf88 100644
 --- a/clang/lib/AST/TemplateBase.cpp
 +++ b/clang/lib/AST/TemplateBase.cpp
 @@ -129,8 +129,14 @@ static void printIntegral(const TemplateArgument &TemplArg, raw_ostream &Out,
