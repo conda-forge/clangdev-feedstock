@@ -37,6 +37,13 @@ libclang_soversion:
 # keep for use with root when it catches up
 variant:
   - default
+  - root_64200  # [linux or osx]
+  # cling 1.4 (LLVM 22) is not released yet. Its patch set also changes LLVM's
+  # ORC (WaitingOnGraph), so it should be built against llvmdev's root variant,
+  # but unlike ROOT, cling links the shared libLLVM, which would make that
+  # variant's ABI-incompatible libllvm22 a runtime dependency. Re-enable once
+  # that is resolved; the patches are kept in patches/cling.
+  # - cling_14
 
 with_cfg:
   - true    # [unix]

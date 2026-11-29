@@ -1,0 +1,26 @@
+From 11d8bd7e44e29e6b069a9214269974dbd55f1707 Mon Sep 17 00:00:00 2001
+From: Axel Naumann <Axel.Naumann@cern.ch>
+Date: Thu, 28 May 2015 11:43:50 +0200
+Subject: [PATCH 20/42] Clear pending decls from Builder in case of errors
+ (ROOT-7295).
+
+---
+ clang/lib/CodeGen/ModuleBuilder.cpp | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/clang/lib/CodeGen/ModuleBuilder.cpp b/clang/lib/CodeGen/ModuleBuilder.cpp
+index e0ac960e2..4d9d3b32e 100644
+--- a/clang/lib/CodeGen/ModuleBuilder.cpp
++++ b/clang/lib/CodeGen/ModuleBuilder.cpp
+@@ -105,6 +105,11 @@ namespace clang {
+     }
+ 
+     std::unique_ptr<llvm::Module> ReleaseModule() {
++      // Remove pending etc decls in case of error; the asserts in StartModule()
++      // will rightfully be confused otherwise, as none of the decls were
++      // emitted.
++      if (Diags.hasErrorOccurred())
++        Builder->clear();
+       return std::exchange(M, nullptr);
+     }
+ 
