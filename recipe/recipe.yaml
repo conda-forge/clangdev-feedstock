@@ -140,12 +140,18 @@ outputs:
             - create-forwarder-dll
         - if: build_platform != target_platform
           then:
-            - llvmdev ==${{ version }}
+            # the root variants need the llvmdev variant with the same patches
+            - if: variant[:5] == "root_"
+              then: llvmdev ==${{ version }} ${{ variant }}_*
+              else: llvmdev ==${{ version }}
             - libxml2-devel
             - zlib
             - zstd
       host:
-        - llvmdev ==${{ version }}
+        # the root variants need the llvmdev variant with the same patches
+        - if: variant[:5] == "root_"
+          then: llvmdev ==${{ version }} ${{ variant }}_*
+          else: llvmdev ==${{ version }}
         - libxml2-devel
         - zlib
         - zstd
@@ -196,7 +202,10 @@ outputs:
         - ${{ pin_subpackage("clang-tools", exact=True) }}
         - ${{ pin_subpackage("libclang", exact=True) }}
         - ${{ pin_subpackage("libclang-cpp", exact=True) }}
-        - llvmdev ==${{ version }}
+        # the root variants need the llvmdev variant with the same patches
+        - if: variant[:5] == "root_"
+          then: llvmdev ==${{ version }} ${{ variant }}_*
+          else: llvmdev ==${{ version }}
         - if: osx
           # we need to do this manually because clang_bootstrap has no run-export
           then: libcxx >=${{ version }}
@@ -399,7 +408,10 @@ outputs:
     requirements:
       host:
         - ${{ pin_subpackage("libclang" ~ libclang_soversion, exact=True) }}
-        - llvmdev ==${{ version }}
+        # the root variants need the llvmdev variant with the same patches
+        - if: variant[:5] == "root_"
+          then: llvmdev ==${{ version }} ${{ variant }}_*
+          else: llvmdev ==${{ version }}
         - llvm ==${{ version }}
           # Use the same requirements as the top-level requirements
         - libxml2-devel
