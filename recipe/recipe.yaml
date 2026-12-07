@@ -998,8 +998,8 @@ outputs:
             - clang/bindings/python/examples/cindex
             - clang/include/clang-c
         script:
-            - cd clang/bindings/python
-            - python -m unittest discover -v
+          - cd clang/bindings/python
+          - python -m unittest discover -v
 
 about:
   license: Apache-2.0 WITH LLVM-exception
