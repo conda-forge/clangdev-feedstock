@@ -1,4 +1,4 @@
-From d8d818a1e5dbca17386b110c7a2d8175ff4125a1 Mon Sep 17 00:00:00 2001
+From da529709e4a8a81e81bcb9bb1a516a8f6e167e04 Mon Sep 17 00:00:00 2001
 From: Axel Naumann <Axel.Naumann@cern.ch>
 Date: Mon, 26 Aug 2013 15:08:12 +0200
 Subject: [PATCH 07/49] More RAIIs for autoloading.
@@ -6,8 +6,8 @@ Subject: [PATCH 07/49] More RAIIs for autoloading.
 Co-authored-by: Jonas Hahnfeld <jonas.hahnfeld@cern.ch>
 ---
  clang/include/clang/Lex/Preprocessor.h | 71 ++++++++++++++++++++++++++
- clang/include/clang/Sema/Sema.h        | 33 ++++++++++++
- 2 files changed, 104 insertions(+)
+ clang/include/clang/Sema/Sema.h        | 24 +++++++++
+ 2 files changed, 95 insertions(+)
 
 diff --git a/clang/include/clang/Lex/Preprocessor.h b/clang/include/clang/Lex/Preprocessor.h
 index 416f403c2..a30553b44 100644
@@ -92,10 +92,10 @@ index 416f403c2..a30553b44 100644
    ///
    /// This should only be used in situations where the current state of the
 diff --git a/clang/include/clang/Sema/Sema.h b/clang/include/clang/Sema/Sema.h
-index 57f1e5674..6a0723fa4 100644
+index 57f1e5674..57842440b 100644
 --- a/clang/include/clang/Sema/Sema.h
 +++ b/clang/include/clang/Sema/Sema.h
-@@ -13114,6 +13114,39 @@ public:
+@@ -13114,6 +13114,30 @@ public:
        bool SkipForSpecialization = false,
        bool ForDefaultArgumentSubstitution = false);
  
@@ -103,30 +103,21 @@ index 57f1e5674..6a0723fa4 100644
 +  class ContextAndScopeRAII {
 +  private:
 +    Sema &S;
-+    DeclContext *SavedContext;
++    ContextRAII SavedContext;
 +    Scope *SavedScope;
-+    ProcessingContextState SavedContextState;
-+    QualType SavedCXXThisTypeOverride;
 +
 +  public:
 +    ContextAndScopeRAII(Sema &S, DeclContext *ContextToPush, Scope *ScopeToPush)
-+        : S(S), SavedContext(S.CurContext), SavedScope(S.CurScope),
-+          SavedContextState(S.DelayedDiagnostics.pushUndelayed()),
-+          SavedCXXThisTypeOverride(S.CXXThisTypeOverride) {
-+      assert(ContextToPush && "pushing null context");
-+      S.CurContext = ContextToPush;
++        : S(S), SavedContext(S, ContextToPush), SavedScope(S.CurScope) {
 +      S.CurScope = ScopeToPush;
 +    }
 +
 +    void pop() {
-+      if (!SavedContext)
++      SavedContext.pop();
++      if (!SavedScope)
 +        return;
-+      S.CurContext = SavedContext;
 +      S.CurScope = SavedScope;
-+      S.DelayedDiagnostics.popUndelayed(SavedContextState);
-+      S.CXXThisTypeOverride = SavedCXXThisTypeOverride;
-+      SavedContext = 0;
-+      SavedScope = 0;
++      SavedScope = nullptr;
 +    }
 +
 +    ~ContextAndScopeRAII() { pop(); }
