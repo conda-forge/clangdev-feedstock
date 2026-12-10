@@ -28,8 +28,8 @@ jobs:
         store_build_artifacts: false
         tools_install_dir: ~/miniforge3
         vm_image: macOS-15
-      osx_64_variantroot_64004:
-        CONFIG: osx_64_variantroot_64004
+      osx_64_variantroot_64006:
+        CONFIG: osx_64_variantroot_64006
         UPLOAD_PACKAGES: 'True'
         build_workspace_dir: ~/miniforge3/conda-bld
         free_disk_space: skip
@@ -58,8 +58,8 @@ jobs:
         store_build_artifacts: false
         tools_install_dir: ~/miniforge3
         vm_image: macOS-15-arm64
-      osx_arm64_variantroot_64004:
-        CONFIG: osx_arm64_variantroot_64004
+      osx_arm64_variantroot_64006:
+        CONFIG: osx_arm64_variantroot_64006
         UPLOAD_PACKAGES: 'True'
         build_workspace_dir: ~/miniforge3/conda-bld
         free_disk_space: skip
@@ -69,10 +69,10 @@ jobs:
         tools_install_dir: ~/miniforge3
         vm_image: macOS-15-arm64
   timeoutInMinutes: 360
-  variables: {}
+  variables:
+  - group: anaconda-org
 
   steps:
-  # TODO: Fast finish on azure pipelines?
   - script: |
       export CI=azure
       export CONDA_BLD_PATH=$(build_workspace_dir)
