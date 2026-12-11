@@ -1,7 +1,7 @@
-From d56b429851d9020e1f1d52da9fe2eb9f25842a61 Mon Sep 17 00:00:00 2001
+From 2c19fda5a76811f7a1e705358abc5f80ac93559a Mon Sep 17 00:00:00 2001
 From: "H. Vetinari" <h.vetinari@gmx.com>
 Date: Thu, 14 Apr 2022 11:57:00 +1100
-Subject: [PATCH 5/9] set libclang SOVERSION unconditionally
+Subject: [PATCH 05/10] set libclang SOVERSION unconditionally
 
 and avoid creating libclang with full version suffix
 ---
@@ -9,7 +9,7 @@ and avoid creating libclang with full version suffix
  1 file changed, 11 insertions(+), 6 deletions(-)
 
 diff --git a/clang/tools/libclang/CMakeLists.txt b/clang/tools/libclang/CMakeLists.txt
-index 38f577499dd2..0582146ae63b 100644
+index ce0b1ae79995..f83cd8563b5e 100644
 --- a/clang/tools/libclang/CMakeLists.txt
 +++ b/clang/tools/libclang/CMakeLists.txt
 @@ -9,10 +9,7 @@
@@ -24,7 +24,7 @@ index 38f577499dd2..0582146ae63b 100644
  
  # TODO: harmonize usage of LIBCLANG_SOVERSION / LIBCLANG_LIBARY_VERSION
  #       below; this was added under time-pressure to avoid reverting the
-@@ -215,9 +212,17 @@ if(ENABLE_SHARED)
+@@ -207,9 +204,17 @@ if(ENABLE_SHARED)
        target_link_options(libclang PRIVATE "-Wl,--version-script,${CMAKE_CURRENT_SOURCE_DIR}/libclang.map")
      endif()
      # Ensure that libclang.so gets rebuilt when the linker script changes.

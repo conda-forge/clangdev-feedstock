@@ -9,6 +9,7 @@ build_platform:
   # no native large win-arm64 runners yet:
   # https://github.com/conda-forge/admin-requests/issues/2361
   win_arm64: win_64
+channel_priority: flexible
 conda_build:
   pkg_format: '2'
 conda_build_tool: rattler-build
