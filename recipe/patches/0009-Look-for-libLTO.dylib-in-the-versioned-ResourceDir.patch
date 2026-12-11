@@ -1,17 +1,17 @@
-From 1b6b7eade34e3fba050ec2f510c9851f2a701838 Mon Sep 17 00:00:00 2001
+From a7020845034e30e41c849500a4beee1214681bc4 Mon Sep 17 00:00:00 2001
 From: Isuru Fernando <isuruf@gmail.com>
 Date: Tue, 10 Mar 2026 10:03:35 -0700
-Subject: [PATCH 09/11] Look for libLTO.dylib in the versioned ResourceDir
+Subject: [PATCH 09/10] Look for libLTO.dylib in the versioned ResourceDir
 
 ---
  clang/lib/Driver/ToolChains/Darwin.cpp | 5 ++---
  1 file changed, 2 insertions(+), 3 deletions(-)
 
 diff --git a/clang/lib/Driver/ToolChains/Darwin.cpp b/clang/lib/Driver/ToolChains/Darwin.cpp
-index cf5215262632..7eb11a76ad8c 100644
+index 4198caed5581..0cb5c5df99b8 100644
 --- a/clang/lib/Driver/ToolChains/Darwin.cpp
 +++ b/clang/lib/Driver/ToolChains/Darwin.cpp
-@@ -327,9 +327,8 @@ void darwin::Linker::AddLinkArgs(Compilation &C, const ArgList &Args,
+@@ -326,9 +326,8 @@ void darwin::Linker::AddLinkArgs(Compilation &C, const ArgList &Args,
    // lld is built at the same revision as clang and statically links in
    // LLVM libraries, so it doesn't need libLTO.dylib.
    if (Version >= VersionTuple(133) && !LinkerIsLLD) {

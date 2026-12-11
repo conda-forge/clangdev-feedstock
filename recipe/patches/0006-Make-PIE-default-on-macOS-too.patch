@@ -1,7 +1,7 @@
-From 996d4b91feb6e6dd61498d4acc208b71efde56c2 Mon Sep 17 00:00:00 2001
+From 2b4ac20b4c4e5f0fd5fe71aa2f01485bc4ce2bce Mon Sep 17 00:00:00 2001
 From: Isuru Fernando <isuruf@gmail.com>
 Date: Thu, 28 Dec 2023 19:32:19 +0530
-Subject: [PATCH 06/11] Make PIE default on macOS too.
+Subject: [PATCH 06/10] Make PIE default on macOS too.
 
 This is the default for Linux from LLVM-15
 ---
@@ -9,10 +9,10 @@ This is the default for Linux from LLVM-15
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/clang/lib/Driver/ToolChains/Darwin.cpp b/clang/lib/Driver/ToolChains/Darwin.cpp
-index a8a267a06319..cf5215262632 100644
+index 8fe025bae126..4198caed5581 100644
 --- a/clang/lib/Driver/ToolChains/Darwin.cpp
 +++ b/clang/lib/Driver/ToolChains/Darwin.cpp
-@@ -3862,7 +3862,7 @@ bool Darwin::SupportsEmbeddedBitcode() const {
+@@ -3873,7 +3873,7 @@ bool Darwin::SupportsEmbeddedBitcode() const {
  
  bool MachO::isPICDefault() const { return true; }
  

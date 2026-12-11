@@ -1,14 +1,14 @@
-From 76c0514ff06e417caf7fcad98272f9c277a613cb Mon Sep 17 00:00:00 2001
+From 5566fe8e39a0464cef0c2e74c083e25389b5b5d2 Mon Sep 17 00:00:00 2001
 From: Isuru Fernando <isuruf@gmail.com>
 Date: Mon, 8 Apr 2019 16:32:17 -0500
-Subject: [PATCH 02/11] Fix sysroot detection for linux
+Subject: [PATCH 02/10] Fix sysroot detection for linux
 
 ---
  clang/lib/Driver/ToolChains/Linux.cpp | 20 ++++++++++++++++----
  1 file changed, 16 insertions(+), 4 deletions(-)
 
 diff --git a/clang/lib/Driver/ToolChains/Linux.cpp b/clang/lib/Driver/ToolChains/Linux.cpp
-index e295b2516da1..2a957e5e9e64 100644
+index 3c2da489f123..2b60e7c7a34d 100644
 --- a/clang/lib/Driver/ToolChains/Linux.cpp
 +++ b/clang/lib/Driver/ToolChains/Linux.cpp
 @@ -429,18 +429,30 @@ std::string Linux::computeSysRoot() const {

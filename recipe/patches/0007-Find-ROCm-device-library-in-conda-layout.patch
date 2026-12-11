@@ -1,14 +1,14 @@
-From 6a6b6a47305b4dcee3258ab5f2f0e88941cbe72d Mon Sep 17 00:00:00 2001
+From ae380b297ed005f839ff65dd9fb0d4bbecec351c Mon Sep 17 00:00:00 2001
 From: Isuru Fernando <isuruf@gmail.com>
 Date: Mon, 11 Mar 2024 14:03:12 -0500
-Subject: [PATCH 07/11] Find ROCm device library in conda layout
+Subject: [PATCH 07/10] Find ROCm device library in conda layout
 
 ---
  clang/lib/Driver/ToolChains/AMDGPU.cpp | 19 +++++++++++++++++++
  1 file changed, 19 insertions(+)
 
 diff --git a/clang/lib/Driver/ToolChains/AMDGPU.cpp b/clang/lib/Driver/ToolChains/AMDGPU.cpp
-index 11583a5d8b93..71fc01ae10e1 100644
+index 66ab1abf6bc8..ea13f5373a56 100644
 --- a/clang/lib/Driver/ToolChains/AMDGPU.cpp
 +++ b/clang/lib/Driver/ToolChains/AMDGPU.cpp
 @@ -423,6 +423,25 @@ void RocmInstallationDetector::detectDeviceLibrary() {

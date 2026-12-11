@@ -1,19 +1,19 @@
-From 21d7bd6d9ae48e5ca139f53f9dc3fe7709b31183 Mon Sep 17 00:00:00 2001
+From 71d50779c872f6c5457309bcbfaa6f2922623462 Mon Sep 17 00:00:00 2001
 From: Isuru Fernando <isuruf@gmail.com>
 Date: Fri, 18 Oct 2024 10:28:09 -0400
-Subject: [PATCH 08/11] Add conda mingw paths
+Subject: [PATCH 08/10] Add conda mingw paths
 
 ---
  clang/lib/Driver/ToolChains/MinGW.cpp | 8 ++++++++
  1 file changed, 8 insertions(+)
 
 diff --git a/clang/lib/Driver/ToolChains/MinGW.cpp b/clang/lib/Driver/ToolChains/MinGW.cpp
-index 2ab9ba4ea7cd..a3c00bac93ba 100644
+index 06a962da8d04..919a2125a2a2 100644
 --- a/clang/lib/Driver/ToolChains/MinGW.cpp
 +++ b/clang/lib/Driver/ToolChains/MinGW.cpp
-@@ -570,6 +570,10 @@ toolchains::MinGW::MinGW(const Driver &D, const llvm::Triple &Triple,
-   getFilePaths().push_back(
-       (Base + SubdirName + llvm::sys::path::get_separator() + "mingw/lib").str());
+@@ -561,6 +561,10 @@ toolchains::MinGW::MinGW(const Driver &D, const llvm::Triple &Triple,
+       D, Base + SubdirName + llvm::sys::path::get_separator() + "mingw/lib",
+       getFilePaths());
  
 +  // Conda
 +  getFilePaths().push_back(
@@ -22,9 +22,9 @@ index 2ab9ba4ea7cd..a3c00bac93ba 100644
    // Only include <base>/lib if we're not cross compiling (not even for
    // windows->windows to a different arch), or if the sysroot has been set
    // (where we presume the user has pointed it at an arch specific
-@@ -758,6 +762,10 @@ void toolchains::MinGW::AddClangSystemIncludeArgs(const ArgList &DriverArgs,
-   addSystemInclude(DriverArgs, CC1Args,
-                    Base + SubdirName + llvm::sys::path::get_separator() + "usr/include");
+@@ -751,6 +755,10 @@ void toolchains::MinGW::AddClangSystemIncludeArgs(const ArgList &DriverArgs,
+   if (getVFS().exists(GentooInclude))
+     addSystemInclude(DriverArgs, CC1Args, GentooInclude);
  
 +  // Conda
 +  addSystemInclude(DriverArgs, CC1Args,
